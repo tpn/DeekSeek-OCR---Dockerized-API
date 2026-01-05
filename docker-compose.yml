@@ -1,6 +1,9 @@
 services:
   deepseek-ocr:
-    build: .
+    build:
+      context: .
+      args:
+        VLLM_IMAGE: vllm/vllm-openai:latest
     container_name: deepseek-ocr-vllm
     ports:
       - "8000:8000"

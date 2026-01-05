@@ -11,7 +11,12 @@ from einops import rearrange, repeat
 from transformers import BatchFeature
 
 from vllm.config import VllmConfig
-from vllm.model_executor import SamplingMetadata
+try:
+    # vLLM older versions
+    from vllm.model_executor import SamplingMetadata
+except ImportError:  # pragma: no cover - depends on vLLM version
+    # vLLM newer versions
+    from vllm.model_executor.sampling_metadata import SamplingMetadata
 from vllm.model_executor.layers.quantization import QuantizationConfig
 from vllm.model_executor.model_loader.utils import set_default_torch_dtype
 from vllm.multimodal import MULTIMODAL_REGISTRY

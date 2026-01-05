@@ -1,7 +1,8 @@
 # DeepSeek-OCR vLLM Docker Image
 # Based on official vLLM OpenAI image for better compatibility
-
-FROM vllm/vllm-openai:v0.8.5
+# Use a recent vLLM base image to support newer GPU architectures (e.g., Blackwell).
+ARG VLLM_IMAGE=vllm/vllm-openai:latest
+FROM ${VLLM_IMAGE}
 
 # Switch to root user to install packages
 USER root
@@ -51,7 +52,7 @@ RUN pip install --no-cache-dir flash-attn==2.7.3 --no-build-isolation || echo "f
 RUN pip install --no-cache-dir tokenizers==0.13.3 || echo "Using existing tokenizers version"
 
 # Add the DeepSeek-OCR directory to PYTHONPATH
-ENV PYTHONPATH="/app/DeepSeek-OCR-vllm:${PYTHONPATH}"
+ENV PYTHONPATH="/app/DeepSeek-OCR-vllm"
 
 # Create directories for outputs
 RUN mkdir -p /app/outputs
